@@ -3,111 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Financial Ai</title>
+<title>Financial Ai | עוזר פיננסי בוואטסאפ</title>
+<meta name="description" content="Financial Ai הוא עוזר מבוסס בינה מלאכותית שעונה בעברית על שאלות על כסף: מס, פנסיה, חיסכון ומשכנתא. ישר בוואטסאפ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* layout idea: one calm column, deep-teal and gold on a paper-white base, large type, short sections */
+/* Layout idea: a ledger page. Cool paper, ruled lines, one cobalt block holding the chat demo. Serif display for weight and credibility, plain sans for reading. */
 :root{
-  --bg:#f6f8f7; --surface:#ffffff; --ink:#0c2a33; --muted:#51666d; --line:#dbe4e2;
-  --accent:#12705c; --gold:#d89b00; --accent-ink:#ffffff;
-  --display:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --body:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --paper:#f4f6fb; --surface:#ffffff; --ink:#0f1b3a; --muted:#4f5b7a; --line:#d8dfee;
+  --cobalt:#2a4bf2; --cobalt-ink:#ffffff; --cobalt-soft:#e3e9ff; --mint:#1c9b72;
+  --display:'Frank Ruhl Libre','David Libre',Georgia,serif;
+  --body:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --radius:14px;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1d24;--surface:#12303a;--ink:#eaf3f1;--muted:#9db4b9;--line:#1f4350;--accent:#3fc7a3;--gold:#f0b429;--accent-ink:#06231c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1d24;--surface:#12303a;--ink:#eaf3f1;--muted:#9db4b9;--line:#1f4350;--accent:#3fc7a3;--gold:#f0b429;--accent-ink:#06231c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0a1128;--surface:#111b3d;--ink:#edf1ff;--muted:#a3afd1;--line:#233159;--cobalt:#3b59f5;--cobalt-soft:#1b2a66;--mint:#3ed7a5;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0a1128;--surface:#111b3d;--ink:#edf1ff;--muted:#a3afd1;--line:#233159;--cobalt:#3b59f5;--cobalt-soft:#1b2a66;--mint:#3ed7a5;color-scheme:dark}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;font-size:18px}
-h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.2px}
-.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:19px}
-.top span.tag{font-size:14px;color:var(--muted)}
-.hero{padding:54px 0 40px}
-.hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;max-width:16ch}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.lead{margin-top:20px;max-width:46ch;color:var(--muted);font-size:clamp(18px,2.4vw,21px)}
-.badge{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:10px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:16px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.hero{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,var(--line) 47px,var(--line) 48px);background-color:var(--paper)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:900;font-size:24px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--cobalt);color:var(--cobalt-ink);font-style:normal;font-size:21px}
+.bar nav{display:flex;gap:22px;font-size:16px}
+.bar nav a{text-decoration:none;color:var(--muted);padding-block:6px;border-bottom:2px solid transparent}
+.bar nav a:hover{color:var(--ink);border-color:var(--cobalt)}
+@media (max-width:640px){.bar nav{display:none}}
+.hero-grid{display:grid;gap:44px;align-items:center;padding-block:34px 70px}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px;padding-block:60px 96px}}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:900;letter-spacing:-.5px}
+.hero .lead{margin-top:22px;max-width:30em;color:var(--muted);font-size:clamp(18px,2.3vw,21px)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:32px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--cobalt);color:var(--cobalt-ink);font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--cobalt)}
+.cta[aria-disabled="true"]{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);cursor:default}
+.cta-note{color:var(--muted);font-size:15px}
 </style>
-<header class="wrap">
-  <div class="top">
-    <div class="brand"><div class="mark" aria-hidden="true">F</div>Financial Ai</div>
-    <span class="tag">עוזר פיננסי בוואטסאפ</span>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top" id="top"><i aria-hidden="true">F</i>Financial Ai</a>
+      <nav aria-label="ניווט ראשי">
+        <a href="#topics">על מה שואלים</a>
+        <a href="#how">איך זה עובד</a>
+        <a href="#good-to-know">חשוב לדעת</a>
+        <a href="#faq">שאלות נפוצות</a>
+      </nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>שאלה על כסף? כתבו אותה בוואטסאפ.</h1>
+        <p class="lead">Financial Ai הוא עוזר מבוסס בינה מלאכותית שמסביר בעברית פשוטה מס, פנסיה, חיסכון ומשכנתא, ועונה תוך שניות.</p>
+        <div class="cta-row">
+          <a class="cta js-wa" href="#how" aria-disabled="true"><span class="js-wa-label">בקרוב בוואטסאפ</span></a>
+          <span class="cta-note js-wa-note">הפתיחה לציבור בקרוב.</span>
+        </div>
+      </div>
+      <div class="demo" aria-label="דוגמה לשיחה עם Financial Ai">
+        <div class="demo-block">
+          <div class="phone">
+            <div class="phone-head">
+              <i aria-hidden="true">F</i>
+              <div><strong>Financial Ai</strong><span class="status"><b aria-hidden="true"></b>עוזר AI</span></div>
+            </div>
+            <div class="chat">
+              <p class="msg out">מה ההבדל בין קרן השתלמות לקופת גמל להשקעה?<time>11:40</time></p>
+              <div class="msg in">
+                <p>בקצרה:</p>
+                <p><b>קרן השתלמות</b> מיועדת לחיסכון לטווח בינוני. אחרי 6 שנים בדרך כלל אפשר למשוך את הכסף פטור ממס, עד תקרת הפקדה מוטבת.</p>
+                <p><b>קופת גמל להשקעה</b> נזילה בכל רגע, אבל על הרווח משלמים בדרך כלל מס רווח הון של 25%.</p>
+                <p>רוצים שנבדוק מה מתאים לכם?</p>
+                <time>11:40</time>
+              </div>
+            </div>
+          </div>
+          <p class="demo-cap">דוגמה לשיחה. התשובות כלליות ואינן ייעוץ פיננסי.</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <section class="hero">
-    <h1>שאלות על <em>כסף</em>, תשובות בוואטסאפ.</h1>
-    <p class="lead">Financial Ai הוא עוזר חכם שעונה בעברית על שאלות פיננסיות יומיומיות, ישר באפליקציה שאתם כבר משתמשים בה.</p>
-    <div class="badge"><span class="dot" aria-hidden="true"></span>בקרוב: שיחה ישירה עם העוזר</div>
-  </section>
 </header>
+<style>
+.demo-block{background:var(--cobalt);border-radius:28px;padding:28px 24px 18px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{width:100%;max-width:390px;background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(8,16,60,.55)}
+.phone-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.phone-head i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:var(--cobalt-ink);font-style:normal;font-family:var(--display);font-weight:900;font-size:20px}
+.phone-head strong{display:block;font-size:16px;line-height:1.2}
+.status{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.chat{display:flex;flex-direction:column;gap:10px;padding:18px 14px 20px;background:var(--cobalt-soft)}
+.msg{margin:0;max-width:88%;padding:10px 14px 8px;border-radius:16px;font-size:16px;line-height:1.5}
+.msg p+p{margin-top:8px}
+.msg time{display:block;margin-top:4px;font-size:12px;color:var(--muted);text-align:end}
+.msg.out{align-self:flex-start;background:var(--surface);border-end-start-radius:4px}
+.msg.in{align-self:flex-end;background:var(--cobalt);color:var(--cobalt-ink);border-end-end-radius:4px}
+.msg.in time{color:rgba(255,255,255,.75)}
+.msg.in b{font-weight:700}
+.demo-cap{color:var(--cobalt-ink);opacity:.9;font-size:14px;text-align:center}
+</style>
 
 <style>
-.features{padding:30px 0 40px}
-.features h2{font-size:clamp(26px,4vw,34px);font-weight:700;margin-bottom:26px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;margin-bottom:14px}
-.card h3{font-size:21px;font-weight:700;margin-bottom:8px}
-.card p{color:var(--muted);font-size:17px}
+.topics{padding-block:84px 40px}
+.sec-title{font-size:clamp(30px,4.6vw,44px);font-weight:700}
+.sec-sub{margin-top:12px;color:var(--muted);max-width:34em}
+.ledger{margin:34px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.row{display:grid;gap:6px 32px;padding-block:22px;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.row{grid-template-columns:.8fr 1.2fr;align-items:baseline}}
+.row h3{font-size:24px;font-weight:700}
+.row p{color:var(--muted)}
+.row q{quotes:"\"" "\"";color:var(--ink)}
 </style>
-<main class="wrap">
-  <section class="features" aria-labelledby="why">
-    <h2 id="why">למה Financial Ai</h2>
-    <div class="grid">
-      <article class="card"><div class="n" aria-hidden="true">1</div><h3>עונה מיד</h3><p>שולחים הודעה ומקבלים תשובה ברורה בלי לחכות בתור ובלי למלא טפסים.</p></article>
-      <article class="card"><div class="n" aria-hidden="true">2</div><h3>בעברית פשוטה</h3><p>הסברים קצרים על מושגים פיננסיים, בלי מונחים מסובכים שצריך לחפש.</p></article>
-      <article class="card"><div class="n" aria-hidden="true">3</div><h3>איפה שנוח לכם</h3><p>הכול קורה בוואטסאפ. אין אפליקציה להתקין ואין חשבון חדש לפתוח.</p></article>
-    </div>
-  </section>
+<main>
+<section class="topics wrap" id="topics" aria-labelledby="t-topics">
+  <h2 class="sec-title" id="t-topics">על מה אפשר לשאול</h2>
+  <p class="sec-sub">שאלות שכל אחד מאיתנו נתקל בהן, מנוסחות במילים שלכם.</p>
+  <ul class="ledger">
+    <li class="row"><h3>מס ועצמאים</h3><p><q>איך עובדות מקדמות מס הכנסה לעוסק מורשה?</q></p></li>
+    <li class="row"><h3>נקודות זיכוי והחזרי מס</h3><p><q>מה זה נקודת זיכוי ואיך בודקים שקיבלתי את כולן?</q></p></li>
+    <li class="row"><h3>פנסיה וחיסכון</h3><p><q>מה ההבדל בין קרן פנסיה לביטוח מנהלים?</q></p></li>
+    <li class="row"><h3>משכנתא</h3><p><q>מה זה מסלול פריים ומסלול קבוע לא צמוד?</q></p></li>
+    <li class="row"><h3>הוצאות יומיומיות</h3><p><q>איך אפשר לבדוק אילו מנויים אני משלם עליהם?</q></p></li>
+    <li class="row"><h3>מושגים בקצרה</h3><p><q>מה זה ריבית דריבית, במילים פשוטות?</q></p></li>
+  </ul>
+</section>
 </main>
 
 <style>
-.steps{padding:20px 0 50px}
-.steps h2{font-size:clamp(26px,4vw,34px);font-weight:700;margin-bottom:22px}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.steps li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.steps .num{font-weight:800;font-size:26px;color:var(--gold);min-width:2ch;font-variant-numeric:tabular-nums}
-.steps strong{display:block;font-size:20px}
-.steps span.d{color:var(--muted);font-size:17px}
+.how{padding-block:70px 80px}
+.steps{display:grid;gap:0;margin:34px 0 0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:28px}}
+.steps li{counter-increment:s;padding-block:24px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--cobalt);margin-bottom:14px;font-variant-numeric:lining-nums}
+.steps h3{font-size:24px;font-weight:700;margin-bottom:8px}
+.steps p{color:var(--muted)}
 </style>
-<div class="wrap">
-  <section class="steps" aria-labelledby="how">
-    <h2 id="how">איך זה עובד</h2>
-    <ol>
-      <li><span class="num">01</span><div><strong>פותחים שיחה</strong><span class="d">מתחילים שיחה עם העוזר בוואטסאפ.</span></div></li>
-      <li><span class="num">02</span><div><strong>שואלים</strong><span class="d">כותבים את השאלה במילים שלכם.</span></div></li>
-      <li><span class="num">03</span><div><strong>מקבלים תשובה</strong><span class="d">העוזר מסביר ומציע את הצעד הבא.</span></div></li>
-    </ol>
-  </section>
-</div>
+<section class="how wrap" id="how" aria-labelledby="t-how">
+  <h2 class="sec-title" id="t-how">איך זה עובד</h2>
+  <ol class="steps">
+    <li><h3>פותחים שיחה</h3><p>לוחצים על הכפתור ונפתחת שיחה עם Financial Ai בוואטסאפ. אין אפליקציה להתקין.</p></li>
+    <li><h3>כותבים שאלה</h3><p>כותבים בעברית, כמו שמדברים. אפשר לשאול שאלת המשך על מה שלא הובן.</p></li>
+    <li><h3>מקבלים הסבר</h3><p>העוזר מסביר בקצרה, נותן דוגמה, ואומר מה כדאי לבדוק מול איש מקצוע.</p></li>
+  </ol>
+</section>
 
 <style>
-footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:15px}
-footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer p+p{margin-top:8px}
+.know{background:var(--surface);border-block:1px solid var(--line);padding-block:76px}
+.know-grid{display:grid;gap:36px;margin-top:34px}
+@media (min-width:820px){.know-grid{grid-template-columns:repeat(3,1fr);gap:44px}}
+.know-grid div{border-inline-start:4px solid var(--cobalt);padding-inline-start:20px}
+.know-grid h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.know-grid p{color:var(--muted)}
 </style>
-<footer>
+<section class="know" id="good-to-know" aria-labelledby="t-know">
   <div class="wrap">
-    <div class="row">
-      <p><strong style="color:var(--ink)">Financial Ai</strong> &middot; ישראל</p>
+    <h2 class="sec-title" id="t-know">חשוב לדעת</h2>
+    <div class="know-grid">
+      <div><h3>זה עוזר, לא יועץ</h3><p>התשובות כלליות ונועדו להסביר. הן אינן ייעוץ פיננסי, השקעות, מס או פנסיה.</p></div>
+      <div><h3>העוזר יכול לטעות</h3><p>הוא מבוסס בינה מלאכותית. לפני החלטה כספית גדולה כדאי לבדוק מול רואה חשבון או יועץ מורשה.</p></div>
+      <div><h3>לא שולחים פרטים רגישים</h3><p>אל תשלחו מספרי כרטיס אשראי, חשבון בנק, תעודת זהות או סיסמאות. אין בהם צורך כדי לקבל הסבר.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{padding-block:84px}
+.faq-list{margin-top:28px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;font-family:var(--display);font-weight:700;font-size:22px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);font-family:var(--body);font-weight:400;font-size:22px;line-height:1;transition:transform .2s ease,background .2s ease}
+.faq details[open] summary::after{content:"\2212";background:var(--cobalt);color:var(--cobalt-ink);border-color:var(--cobalt)}
+.faq details p{padding-bottom:22px;color:var(--muted);max-width:40em}
+</style>
+<section class="faq wrap" id="faq" aria-labelledby="t-faq">
+  <h2 class="sec-title" id="t-faq">שאלות נפוצות</h2>
+  <div class="faq-list">
+    <details><summary>מי עונה לשאלות?</summary><p>עוזר מבוסס בינה מלאכותית, ולא אדם. הוא מסביר נושאים כלליים ויכול לטעות, ולכן כדאי לבדוק החלטות חשובות מול איש מקצוע.</p></details>
+    <details><summary>באיזו שפה כותבים?</summary><p>בעברית, במילים שלכם. אין צורך בניסוח מיוחד או במונחים מקצועיים.</p></details>
+    <details><summary>האם זה מחליף רואה חשבון או יועץ פנסיוני?</summary><p>לא. העוזר עוזר להבין את הנושא ולהגיע מוכנים לשיחה עם איש מקצוע, אבל הוא לא מחליף אותו.</p></details>
+    <details><summary>מה לא כדאי לשלוח בשיחה?</summary><p>מספרי כרטיס אשראי, פרטי חשבון בנק, תעודת זהות וסיסמאות. כדי לקבל הסבר מספיקה שאלה כללית.</p></details>
+  </div>
+</section>
+
+<style>
+.final{background:var(--cobalt);color:var(--cobalt-ink);padding-block:80px;text-align:start}
+.final-inner{display:grid;gap:26px;align-items:center}
+@media (min-width:820px){.final-inner{grid-template-columns:1fr auto;gap:48px}}
+.final h2{font-size:clamp(32px,5vw,50px);font-weight:900;max-width:14em}
+.final .cta{background:var(--cobalt-ink);color:var(--cobalt)}
+.final .cta[aria-disabled="true"]{background:transparent;color:var(--cobalt-ink);border:1.5px solid rgba(255,255,255,.6)}
+@media (prefers-color-scheme:dark){.final .cta:not([aria-disabled="true"]){color:#1a2a85}}
+</style>
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap final-inner">
+    <h2 id="t-final">יש לכם שאלה על כסף? כתבו אותה.</h2>
+    <a class="cta js-wa" href="#top" aria-disabled="true"><span class="js-wa-label">בקרוב בוואטסאפ</span></a>
+  </div>
+</section>
+
+<style>
+.foot{padding-block:36px 52px;color:var(--muted);font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+.foot strong{color:var(--ink);font-family:var(--display);font-size:18px}
+.foot .fine{margin-top:16px;max-width:52em}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <p><strong>Financial Ai</strong> &nbsp;ישראל</p>
       <p>&copy; 2026 Financial Ai. כל הזכויות שמורות.</p>
     </div>
-    <p style="margin-top:14px">המידע והתשובות של העוזר הם כלליים בלבד ואינם מהווים ייעוץ פיננסי, השקעות או מס.</p>
+    <p class="fine">Financial Ai הוא כלי הסברה מבוסס בינה מלאכותית. המידע והתשובות כלליים בלבד ואינם מהווים ייעוץ פיננסי, ייעוץ השקעות, ייעוץ מס או ייעוץ פנסיוני, ואינם תחליף לייעוץ מקצועי מורשה.</p>
   </div>
 </footer>
 
+<script>
+/* To turn the buttons into live WhatsApp links, put the business number here in international format without "+" or spaces, e.g. "9725XXXXXXXX". */
+(function(){
+  var WA_NUMBER = "";
+  if(!WA_NUMBER) return;
+  var text = encodeURIComponent("היי, יש לי שאלה על כסף");
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + text;
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = url; a.removeAttribute("aria-disabled"); a.target = "_blank"; a.rel = "noopener";
+    var l = a.querySelector(".js-wa-label"); if(l) l.textContent = "פתחו שיחה בוואטסאפ";
+  });
+  document.querySelectorAll(".js-wa-note").forEach(function(n){ n.textContent = "השיחה נפתחת בוואטסאפ."; });
+})();
+</script>
 </body>
 </html>
