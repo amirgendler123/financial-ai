@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Ai | עוזר פיננסי בוואטסאפ</title>
 <meta name="description" content="Financial Ai הוא עוזר מבוסס בינה מלאכותית שעונה בעברית על שאלות על כסף: מס, פנסיה, חיסכון ומשכנתא. ישר בוואטסאפ.">
+<link rel="icon" type="image/png" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a ledger page. Cool paper, ruled lines, one cobalt block holding the chat demo. Serif display for weight and credibility, plain sans for reading. */
 :root{
-  --paper:#f4f6fb; --surface:#ffffff; --ink:#0f1b3a; --muted:#4f5b7a; --line:#d8dfee;
-  --cobalt:#2a4bf2; --cobalt-ink:#ffffff; --cobalt-soft:#e3e9ff; --mint:#1c9b72;
+  --paper:#f2f7f4; --surface:#ffffff; --ink:#0c2a21; --muted:#4a6358; --line:#d3e4da;
+  --cobalt:#0f7a55; --cobalt-ink:#ffffff; --cobalt-soft:#dcefe5; --mint:#e0a800;
   --display:'Frank Ruhl Libre','David Libre',Georgia,serif;
   --body:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --radius:14px;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0a1128;--surface:#111b3d;--ink:#edf1ff;--muted:#a3afd1;--line:#233159;--cobalt:#3b59f5;--cobalt-soft:#1b2a66;--mint:#3ed7a5;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0a1128;--surface:#111b3d;--ink:#edf1ff;--muted:#a3afd1;--line:#233159;--cobalt:#3b59f5;--cobalt-soft:#1b2a66;--mint:#3ed7a5;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#071a16;--surface:#0e2b24;--ink:#eaf6f0;--muted:#9cc0b1;--line:#1c4337;--cobalt:#1f9c6e;--cobalt-soft:#123a2f;--mint:#f0b429;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#071a16;--surface:#0e2b24;--ink:#eaf6f0;--muted:#9cc0b1;--line:#1c4337;--cobalt:#1f9c6e;--cobalt-soft:#123a2f;--mint:#f0b429;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0}
@@ -38,7 +39,7 @@ a{color:inherit}
 .hero{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,var(--line) 47px,var(--line) 48px);background-color:var(--paper)}
 .bar{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:900;font-size:24px;text-decoration:none}
-.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--cobalt);color:var(--cobalt-ink);font-style:normal;font-size:21px}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--cobalt)}
 .bar nav{display:flex;gap:22px;font-size:16px}
 .bar nav a{text-decoration:none;color:var(--muted);padding-block:6px;border-bottom:2px solid transparent}
 .bar nav a:hover{color:var(--ink);border-color:var(--cobalt)}
@@ -56,7 +57,7 @@ a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--cobalt
 <header class="hero">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#top" id="top"><i aria-hidden="true">F</i>Financial Ai</a>
+      <a class="logo" href="#top" id="top"><img src="avatar.png" alt="" width="40" height="40">Financial Ai</a>
       <nav aria-label="ניווט ראשי">
         <a href="#topics">על מה שואלים</a>
         <a href="#how">איך זה עובד</a>
@@ -77,7 +78,7 @@ a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--cobalt
         <div class="demo-block">
           <div class="phone">
             <div class="phone-head">
-              <i aria-hidden="true">F</i>
+              <img src="avatar.png" alt="" width="38" height="38">
               <div><strong>Financial Ai</strong><span class="status"><b aria-hidden="true"></b>עוזר AI</span></div>
             </div>
             <div class="chat">
@@ -99,9 +100,9 @@ a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--cobalt
 </header>
 <style>
 .demo-block{background:var(--cobalt);border-radius:28px;padding:28px 24px 18px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.phone{width:100%;max-width:390px;background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(8,16,60,.55)}
+.phone{width:100%;max-width:390px;background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(4,40,28,.5)}
 .phone-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.phone-head i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:var(--cobalt-ink);font-style:normal;font-family:var(--display);font-weight:900;font-size:20px}
+.phone-head img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
 .phone-head strong{display:block;font-size:16px;line-height:1.2}
 .status{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .status b{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2.4s ease-in-out infinite}
@@ -207,7 +208,7 @@ a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--cobalt
 .final h2{font-size:clamp(32px,5vw,50px);font-weight:900;max-width:14em}
 .final .cta{background:var(--cobalt-ink);color:var(--cobalt)}
 .final .cta[aria-disabled="true"]{background:transparent;color:var(--cobalt-ink);border:1.5px solid rgba(255,255,255,.6)}
-@media (prefers-color-scheme:dark){.final .cta:not([aria-disabled="true"]){color:#1a2a85}}
+@media (prefers-color-scheme:dark){.final .cta:not([aria-disabled="true"]){color:#0b4a33}}
 </style>
 <section class="final" aria-labelledby="t-final">
   <div class="wrap final-inner">
